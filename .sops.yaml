@@ -3,7 +3,6 @@ creation_rules:
   # App secrets use dotenv or whole-file encryption.
   - path_regex: "^flux/apps/(\
       bookorbit|\
-      borik|\
       cloudflare-ddns|\
       grackdb|\
       gramfel|\
