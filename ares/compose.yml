@@ -58,7 +58,7 @@ services:
       retries: 10
   
   litellm:
-    image: ghcr.io/berriai/litellm:1.111.0
+    image: ghcr.io/berriai/litellm:1.112.2
     restart: unless-stopped
     depends_on:
       litellm-db:
