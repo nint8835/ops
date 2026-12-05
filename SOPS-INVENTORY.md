@@ -1,9 +1,5 @@
 # SOPS Secret Inventory
 
-Snapshot of `main` at `0697ca211fd1faef7642e61ab6fe19755a3b954f`. The local Git object database contains SOPS-encrypted content at 56 paths, with 20 current and 36 former. All matching paths and versions appear in `main` history.
-
-For former files, the last available commit is the newest commit in the date-ordered history of `main` whose tree still contains the path. Fields are listed by name. Whole-file entries identify the encrypted payload.
-
 ## `flux/apps/bookorbit/secrets.env`
 
 **Status** Current
