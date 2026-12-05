@@ -43,6 +43,12 @@ variable "age_secret_key" {
   sensitive   = true
 }
 
+variable "age_pq_secret_key" {
+  description = "Post-quantum secret key to use for Age encryption"
+  type        = string
+  sensitive   = true
+}
+
 variable "proxmox_username" {
   description = "Proxmox username"
   type        = string

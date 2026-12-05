@@ -33,6 +33,7 @@ resource "kubernetes_secret_v1" "sops_age" {
   }
 
   data = {
-    "age.agekey" = var.age_secret_key
+    "age.agekey"    = var.age_secret_key
+    "age-pq.agekey" = var.age_pq_secret_key
   }
 }
