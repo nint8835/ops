@@ -1,15 +1,4 @@
 creation_rules:
-  # Legacy age migration checklist. Drop each name from its rule when its files use PQ age.
-  # App secrets use dotenv or whole-file encryption.
-  - path_regex: "^flux/apps/(\
-      pollster|\
-      romm|\
-      scribe|\
-      shopkeeper|\
-      shopkeeper-cts|\
-      skyline)/.*[.](env|expr)$"
-    age: age1rmn09vuxjzh9wmx4hj8zz72ckgaa3psdzsaglj3all5k7gp5wqpsvvtmz7
-
   # System YAML secrets only encrypt the data and stringData fields.
   - path_regex: "^flux/system/(\
       cert-manager-configs|\
