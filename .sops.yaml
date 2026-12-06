@@ -2,10 +2,6 @@ creation_rules:
   # Legacy age migration checklist. Drop each name from its rule when its files use PQ age.
   # App secrets use dotenv or whole-file encryption.
   - path_regex: "^flux/apps/(\
-      happier|\
-      miniflux|\
-      paperless-ngx|\
-      planespotter|\
       pollster|\
       romm|\
       scribe|\
