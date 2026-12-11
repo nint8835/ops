@@ -20,4 +20,4 @@ images:
   - name: ghcr.io/paperless-ngx/paperless-ngx
     newTag: 3.6.0@sha256:1b19c2776eac9188d3ce2dde9795ef97260c190ba8ad5abf77a3f8a74e2125d0
   - name: ghcr.io/valkey-io/valkey
-    newTag: 9.2.1-alpine@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
+    newTag: 9.2.2-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
