@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/heads/main/config-schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mostlygeek/llama-swap/refs/heads/main/docs/config-schema.json
 
 sendLoadingState: true
 
@@ -13,6 +13,7 @@ macros:
   sd-server: >
     /usr/local/bin/sd-server
     --listen-port ${PORT}
+    --cors-origins http://llama:8080
     --diffusion-fa
 
 models:
