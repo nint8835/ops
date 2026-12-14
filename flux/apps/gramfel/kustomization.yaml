@@ -13,5 +13,5 @@ secretGenerator:
       - MESSAGE_EXPRESSION=message.expr
 images:
   - name: ghcr.io/nint8835/gramfel
-    newTag: main-d161ad7-20260917-144404 # {"$imagepolicy": "flux-system:gramfel:tag"}
-    digest: sha256:dc16add30d058c590ec48872cfea5cddf94f4db367be414ab404280caaf2e809 # {"$imagepolicy": "flux-system:gramfel:digest"}
+    newTag: main-2ca5515-20261214-001737 # {"$imagepolicy": "flux-system:gramfel:tag"}
+    digest: sha256:796620eae5b5deddf90160cd9c7305765d3fcaed4e0aa19fea58658cb313bca8 # {"$imagepolicy": "flux-system:gramfel:digest"}
