@@ -7,5 +7,5 @@ resources:
   - deployment.yaml
 images:
   - name: ghcr.io/nint8835/ntv-webcam-scraper
-    newTag: main-3982dde-20261124-205330 # {"$imagepolicy": "flux-system:ntv-webcam-scraper:tag"}
-    digest: sha256:8e6b914a2dddec406ae043d5c0a3c9f67b7223ddc0a3eda90ddd711ad2100507 # {"$imagepolicy": "flux-system:ntv-webcam-scraper:digest"}
+    newTag: main-36e6e2e-20261213-234132 # {"$imagepolicy": "flux-system:ntv-webcam-scraper:tag"}
+    digest: sha256:073dec4f0a12541d608aa7dd6dc6f1716fd1c882d35ea21172e92278b0aee61b # {"$imagepolicy": "flux-system:ntv-webcam-scraper:digest"}
