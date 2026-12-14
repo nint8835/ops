@@ -24,13 +24,22 @@ spec:
         - name: scraper
           image: ghcr.io/nint8835/ntv-webcam-scraper
 
+          # TODO: Add healthcheck
+          # Large number of rows in DB makes migrations slow, so cannot just add a straightforward health check
+          # Simplest answer may be to split migrations into an initContainer
+          ports:
+            - containerPort: 8000
+              name: http
+              protocol: TCP
+
           volumeMounts:
             - mountPath: /images
               name: images
 
-          env:
-            - name: NTVWEBCAMSCRAPER_OUTPUT_PATH
-              value: /images
+          envFrom:
+            - configMapRef:
+                name: config
+              prefix: NTVWEBCAMSCRAPER_
 
           resources:
             requests:
