@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ntv-webcam-scraper
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    traefik.ingress.kubernetes.io/router.middlewares: traefik-https-redirect@kubernetescrd
+
+spec:
+  tls:
+    - hosts:
+        - ntv-webcam-archive.bootleg.technology
+      secretName: ntv-webcam-archive-bootleg-technology
+  rules:
+    - host: ntv-webcam-archive.bootleg.technology
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ntv-webcam-scraper
+                port:
+                  name: http
