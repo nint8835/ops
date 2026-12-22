@@ -13,5 +13,5 @@ configMapGenerator:
       - config.env
 images:
   - name: ghcr.io/nint8835/ntv-webcam-scraper
-    newTag: main-408d1a9-20261217-023403 # {"$imagepolicy": "flux-system:ntv-webcam-scraper:tag"}
-    digest: sha256:4cc5251d956ecd183ae421e7027c6fe09aadba596d1a267fb66f6eeeab357ece # {"$imagepolicy": "flux-system:ntv-webcam-scraper:digest"}
+    newTag: main-04eb04c-20261222-185321 # {"$imagepolicy": "flux-system:ntv-webcam-scraper:tag"}
+    digest: sha256:d192a0b13fafa6c2d79231057e3fa84d4fe7499ba053809f73264b72a386b10e # {"$imagepolicy": "flux-system:ntv-webcam-scraper:digest"}
