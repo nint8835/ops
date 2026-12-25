@@ -116,3 +116,11 @@ resource "cloudflare_dns_record" "ares_cname" {
   type    = "CNAME"
   ttl     = 1
 }
+
+resource "cloudflare_dns_record" "bastion_internal" {
+  zone_id = local.zone_ids["bootleg.technology"]
+  name    = "ingress.internal.bootleg.technology"
+  type    = "A"
+  ttl     = 1
+  content = "10.8.240.1"
+}
