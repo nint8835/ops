@@ -14,7 +14,6 @@ locals {
     "llm.ops.bootleg.technology",
     "miniflux.bootleg.technology",
     "ntv-webcam-archive.bootleg.technology",
-    "paperless.bootleg.technology",
     "photos.rileyflynn.me",
     "pkg.nit.so",
     "plex.bootleg.technology",

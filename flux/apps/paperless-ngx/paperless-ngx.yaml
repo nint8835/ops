@@ -58,12 +58,6 @@ spec:
             - name: PAPERLESS_REDIS
               value: "redis://redis:6379"
             - name: PAPERLESS_URL
-              value: https://paperless.bootleg.technology
-            - name: PAPERLESS_ALLOWED_HOSTS
-              value: paperless.internal.bootleg.technology
-            - name: PAPERLESS_CSRF_TRUSTED_ORIGINS
-              value: https://paperless.internal.bootleg.technology
-            - name: PAPERLESS_CORS_ALLOWED_HOSTS
               value: https://paperless.internal.bootleg.technology
             - name: PAPERLESS_TIME_ZONE
               value: America/St_Johns
