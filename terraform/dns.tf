@@ -124,3 +124,16 @@ resource "cloudflare_dns_record" "bastion_internal" {
   ttl     = 1
   content = "10.8.240.1"
 }
+
+resource "cloudflare_dns_record" "ingress_internal" {
+  for_each = toset([
+    "paperless.internal.bootleg.technology",
+  ])
+
+  zone_id = local.zone_ids["bootleg.technology"]
+  name    = each.value
+  content = cloudflare_dns_record.bastion_internal.name
+  type    = "CNAME"
+  ttl     = 1
+  proxied = false
+}

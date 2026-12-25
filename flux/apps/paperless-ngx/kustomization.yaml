@@ -10,6 +10,7 @@ resources:
   - paperless-ngx.yaml
   - service.yaml
   - ingress.yaml
+  - ingress_internal.yaml
 
 secretGenerator:
   - name: secrets
