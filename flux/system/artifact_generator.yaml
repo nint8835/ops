@@ -67,6 +67,11 @@ spec:
       copy:
         - from: '@repo/flux/system/traefik/**'
           to: '@artifact/'
+    - name: traefik-internal
+      originRevision: '@repo'
+      copy:
+        - from: '@repo/flux/system/traefik-internal/**'
+          to: '@artifact/'
     - name: traefik-configs
       originRevision: '@repo'
       copy:

@@ -17,6 +17,7 @@ resources:
   - cert-manager.yaml
   - cert-manager-configs.yaml
   - traefik.yaml
+  - traefik-internal.yaml
   - traefik-configs.yaml
   - metallb.yaml
   - metallb-configs.yaml

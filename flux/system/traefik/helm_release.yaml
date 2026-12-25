@@ -24,6 +24,9 @@ spec:
     log:
       format: json
     providers:
+      # Both IngressClasses use the same controller ID. Only serve the public class here.
+      kubernetesIngress:
+        ingressClass: traefik
       kubernetesCRD:
         allowCrossNamespace: true
     deployment:
