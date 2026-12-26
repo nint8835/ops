@@ -13,6 +13,7 @@ resources:
   - keda.yaml
   - cloudnativepg.yaml
   - monitoring.yaml
+  - versitygw.yaml
   - nfs-csi.yaml
   - cert-manager.yaml
   - cert-manager-configs.yaml

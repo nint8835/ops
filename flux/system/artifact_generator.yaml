@@ -42,6 +42,11 @@ spec:
       copy:
         - from: '@repo/flux/system/monitoring/**'
           to: '@artifact/'
+    - name: versitygw
+      originRevision: '@repo'
+      copy:
+        - from: '@repo/flux/system/versitygw/**'
+          to: '@artifact/'
     - name: nfs-csi
       originRevision: '@repo'
       copy:

@@ -1,0 +1,14 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+
+metadata:
+  name: versitygw
+
+spec:
+  interval: 1h0m0s
+  url: oci://ghcr.io/versity/versitygw/charts/versitygw
+  ref:
+    tag: '0.4.16'
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy

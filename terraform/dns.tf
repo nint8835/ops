@@ -19,6 +19,8 @@ locals {
     "plex.bootleg.technology",
     "pollster.bootleg.technology",
     "romm.bootleg.technology",
+    "s3.ops.bootleg.technology",
+    "s3-iam.ops.bootleg.technology",
     "scribe.bootleg.technology",
     "shopkeeper.bootleg.technology",
     "skyline.bootleg.technology",
@@ -127,6 +129,7 @@ resource "cloudflare_dns_record" "bastion_internal" {
 resource "cloudflare_dns_record" "ingress_internal" {
   for_each = toset([
     "paperless.internal.bootleg.technology",
+    "s3-console.internal.bootleg.technology",
   ])
 
   zone_id = local.zone_ids["bootleg.technology"]

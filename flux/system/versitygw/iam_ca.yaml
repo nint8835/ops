@@ -1,0 +1,27 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: iam-bootstrap
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: iam-ca
+spec:
+  isCA: true
+  commonName: versitygw-iam-ca
+  duration: 87600h
+  secretName: iam-ca
+  issuerRef:
+    name: iam-bootstrap
+    kind: Issuer
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: iam-ca
+spec:
+  ca:
+    secretName: iam-ca

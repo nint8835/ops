@@ -1,0 +1,95 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+
+metadata:
+  name: versitygw
+
+spec:
+  interval: 1h0m0s
+  releaseName: versitygw
+  install:
+    strategy:
+      name: RetryOnFailure
+  chartRef:
+    kind: OCIRepository
+    name: versitygw
+
+  values:
+    image:
+      repository: ghcr.io/versity/versitygw
+      tag: v1.12.0
+    auth:
+      existingSecret: versitygw-root
+
+    persistence:
+      enabled: true
+      create: false
+      claimName: data
+    gateway:
+      backend:
+        sidecarDir: /mnt/metadata
+      corsAllowOrigin: https://s3-console.internal.bootleg.technology
+
+    ingress:
+      enabled: true
+      className: traefik
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt
+        traefik.ingress.kubernetes.io/router.middlewares: traefik-https-redirect@kubernetescrd
+      hosts:
+        - host: s3.ops.bootleg.technology
+          paths:
+            - path: /
+              pathType: Prefix
+      tls:
+        - hosts:
+            - s3.ops.bootleg.technology
+          secretName: s3-ops-bootleg-technology
+
+    iam:
+      enabled: true
+      type: standalone
+      standalone:
+        certificate:
+          create: true
+          issuerRef:
+            kind: Issuer
+            name: iam-ca
+
+    iamServer:
+      enabled: true
+      strategy:
+        type: Recreate
+      persistence:
+        enabled: true
+        create: false
+        claimName: iam
+      private:
+        certificate:
+          create: true
+          issuerRef:
+            kind: Issuer
+            name: iam-ca
+      corsAllowOrigin: https://s3-console.internal.bootleg.technology
+
+    webui:
+      enabled: true
+      apiGateways:
+        - https://s3.ops.bootleg.technology
+      iamGateways:
+        - https://s3-iam.ops.bootleg.technology
+      ingress:
+        enabled: true
+        className: traefik-internal
+        annotations:
+          cert-manager.io/cluster-issuer: letsencrypt
+          traefik.ingress.kubernetes.io/router.middlewares: traefik-https-redirect@kubernetescrd
+        hosts:
+          - host: s3-console.internal.bootleg.technology
+            paths:
+              - path: /
+                pathType: Prefix
+        tls:
+          - hosts:
+              - s3-console.internal.bootleg.technology
+            secretName: s3-console-internal-bootleg-technology
