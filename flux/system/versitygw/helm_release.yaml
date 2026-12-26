@@ -26,6 +26,8 @@ spec:
       create: false
       claimName: data
     gateway:
+      region: ca-east-1
+      allowAnyRegion: true
       backend:
         sidecarDir: /mnt/metadata
       corsAllowOrigin: https://s3-console.internal.bootleg.technology
