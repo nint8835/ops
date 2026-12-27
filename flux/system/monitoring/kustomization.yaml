@@ -10,3 +10,4 @@ resources:
   - victoria_logs.yaml
   - prometheus_operator_crds.yaml
   - victoria_metrics_k8s_stack.yaml
+  - cnpg.yaml
