@@ -20,17 +20,6 @@ spec:
     concurrency:
       targetValue: 3
 
-  # Availability checks must not wake the ML pod or prevent scale-to-zero.
-  staticRoutes:
-    - rules:
-        - paths:
-            - value: /ping
-      response:
-        statusCode: 200
-        body: pong
-        headers:
-          Content-Type: text/plain
-
   timeouts:
     readiness: 300s
     request: 600s
