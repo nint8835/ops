@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tesserae
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: tesserae
+  template:
+    metadata:
+      labels:
+        app: tesserae
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: tesserae
+          image: ghcr.io/dmellok/tesserae
+          envFrom:
+            - secretRef:
+                name: secrets
+          ports:
+            - name: http
+              containerPort: 8765
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data

@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: tesserae
+
+resources:
+  - namespace.yaml
+  - persistent_volume_claim.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+
+secretGenerator:
+  - name: secrets
+    envs:
+      - secrets.env
+
+images:
+  - name: ghcr.io/dmellok/tesserae
+    newTag: 0.581.0@sha256:0fbbec73a6e25b463007c3280966af75449a5ee083ae45386f55301aa1538c10

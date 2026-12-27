@@ -25,3 +25,4 @@ resources:
   - shopkeeper-cts.yaml
   - shopkeeper.yaml
   - skyline.yaml
+  - tesserae.yaml

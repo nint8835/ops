@@ -1,0 +1,25 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: tesserae
+  namespace: flux-system
+spec:
+  interval: 1h0m0s
+  dependsOn:
+    - name: traefik-configs
+    - name: traefik-internal
+    - name: cert-manager-configs
+    - name: nfs-csi
+  sourceRef:
+    kind: ExternalArtifact
+    name: tesserae
+  path: './'
+  prune: true
+  timeout: 5m
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: tesserae
+      namespace: tesserae
+  decryption:
+    provider: sops

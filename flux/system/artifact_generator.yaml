@@ -215,3 +215,8 @@ spec:
       copy:
         - from: '@repo/flux/apps/skyline/**'
           to: '@artifact/'
+    - name: tesserae
+      originRevision: '@repo'
+      copy:
+        - from: '@repo/flux/apps/tesserae/**'
+          to: '@artifact/'

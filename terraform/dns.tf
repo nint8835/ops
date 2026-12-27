@@ -130,6 +130,7 @@ resource "cloudflare_dns_record" "ingress_internal" {
   for_each = toset([
     "paperless.internal.bootleg.technology",
     "s3-console.internal.bootleg.technology",
+    "tesserae.internal.bootleg.technology",
   ])
 
   zone_id = local.zone_ids["bootleg.technology"]
