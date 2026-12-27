@@ -6,6 +6,18 @@ spec:
   instances: 1
   enablePDB: false
 
+  serviceAccountTemplate:
+    metadata:
+      annotations:
+        s3.ops.bootleg.technology/role: cnpg-immich
+        s3.ops.bootleg.technology/containers: plugin-barman-cloud
+
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: db-backups
+
   postgresql:
     shared_preload_libraries:
       - "vchord.so"

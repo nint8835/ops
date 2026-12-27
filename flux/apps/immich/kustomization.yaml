@@ -6,6 +6,7 @@ resources:
   - namespace.yaml
   - persistent_volume_claim.yaml
   - database_cluster.yaml
+  - database_backup.yaml
   - database.yaml
   - redis.yaml
   - service_redis.yaml
