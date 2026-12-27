@@ -15,6 +15,14 @@ spec:
         app: immich-machine-learning
 
     spec:
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: immich-machine-learning
+
       volumes:
         - name: cache
           persistentVolumeClaim:
@@ -23,6 +31,11 @@ spec:
       containers:
         - name: immich-machine-learning
           image: ghcr.io/immich-app/immich-machine-learning
+
+          resources:
+            requests:
+              cpu: 500m
+              memory: 1Gi
 
           ports:
             - name: http
