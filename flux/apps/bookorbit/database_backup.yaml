@@ -16,6 +16,8 @@ spec:
     wal:
       compression: gzip
       maxParallel: 4
+  instanceSidecarConfiguration:
+    retentionPolicyIntervalSeconds: 3600
   retentionPolicy: "30d"
 ---
 apiVersion: postgresql.cnpg.io/v1
@@ -27,7 +29,7 @@ metadata:
 spec:
   # Sundays at 04:00 UTC
   schedule: "0 0 4 * * 0"
-  immediate: true
+  immediate: false
   backupOwnerReference: self
   cluster:
     name: db
