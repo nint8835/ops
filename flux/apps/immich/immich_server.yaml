@@ -16,6 +16,8 @@ spec:
 
     spec:
       volumes:
+        - name: cache
+          emptyDir: {}
         - name: photos
           persistentVolumeClaim:
             claimName: photos
@@ -34,6 +36,8 @@ spec:
               containerPort: 2283
 
           volumeMounts:
+            - name: cache
+              mountPath: /cache
             - name: photos
               mountPath: /usr/src/app/upload
             - name: external-photos
