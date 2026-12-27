@@ -7,6 +7,18 @@ spec:
   enableSuperuserAccess: true
   enablePDB: false
 
+  serviceAccountTemplate:
+    metadata:
+      annotations:
+        s3.ops.bootleg.technology/role: cnpg-miniflux
+        s3.ops.bootleg.technology/containers: plugin-barman-cloud
+
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: db-backups
+
   postgresql:
     parameters:
       shared_buffers: "49MB"

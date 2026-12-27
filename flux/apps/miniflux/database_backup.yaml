@@ -1,0 +1,38 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+
+metadata:
+  name: db-backups
+
+spec:
+  configuration:
+    destinationPath: s3://cnpg-backups-miniflux/
+    endpointURL: https://s3.ops.bootleg.technology
+    s3AddressingStyle: path
+    s3Credentials:
+      inheritFromIAMRole: true
+    data:
+      compression: gzip
+    wal:
+      compression: gzip
+      maxParallel: 4
+  instanceSidecarConfiguration:
+    retentionPolicyIntervalSeconds: 3600
+  retentionPolicy: "30d"
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+
+metadata:
+  name: db-weekly
+
+spec:
+  # Sundays at 05:30 UTC
+  schedule: "0 30 5 * * 0"
+  immediate: false
+  backupOwnerReference: self
+  cluster:
+    name: db
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io

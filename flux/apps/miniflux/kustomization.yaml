@@ -5,6 +5,7 @@ namespace: miniflux
 resources:
   - namespace.yaml
   - postgres.yaml
+  - database_backup.yaml
   - deployment.yaml
   - service.yaml
   - ingress.yaml
