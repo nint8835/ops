@@ -60,6 +60,22 @@ provider "aws" {
   }
 }
 
+provider "aws" {
+  alias      = "versity"
+  region     = "us-east-1"
+  access_key = var.versity_access_key
+  secret_key = var.versity_secret_key
+
+  skip_metadata_api_check = true
+  s3_use_path_style       = true
+
+  endpoints {
+    s3  = "https://s3.ops.bootleg.technology"
+    iam = "https://s3-iam.ops.bootleg.technology"
+    sts = "https://s3-iam.ops.bootleg.technology"
+  }
+}
+
 provider "github" {
   owner = "nint8835"
   app_auth {

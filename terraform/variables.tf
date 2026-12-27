@@ -27,6 +27,18 @@ variable "cloudflare_api_token" {
   sensitive   = true
 }
 
+variable "versity_access_key" {
+  description = "VersityGW access key ID"
+  type        = string
+  sensitive   = true
+}
+
+variable "versity_secret_key" {
+  description = "VersityGW secret access key"
+  type        = string
+  sensitive   = true
+}
+
 variable "github_app_id" {
   description = "GitHub App ID"
   type        = string
