@@ -5,6 +5,7 @@ namespace: bookorbit
 resources:
   - namespace.yaml
   - database_cluster.yaml
+  - database_backup.yaml
   - database.yaml
   - persistent_volume_claim.yaml
   - deployment.yaml

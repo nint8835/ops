@@ -8,10 +8,22 @@ spec:
   instances: 1
   enablePDB: false
 
+  serviceAccountTemplate:
+    metadata:
+      annotations:
+        s3.ops.bootleg.technology/role: cnpg-bookorbit
+        s3.ops.bootleg.technology/containers: plugin-barman-cloud
+
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: db-backups
+
   storage:
     size: 1Gi
     storageClass: nfs-csi
-  
+
   imageName: ghcr.io/cloudnative-pg/postgresql:18-minimal-trixie
   postgresql:
     extensions:
