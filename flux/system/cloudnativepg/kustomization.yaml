@@ -7,3 +7,4 @@ resources:
   - namespace.yaml
   - helm_repo.yaml
   - helm_release.yaml
+  - barman_cloud.yaml

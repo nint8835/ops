@@ -7,6 +7,8 @@ metadata:
 
 spec:
   interval: 1h0m0s
+  dependsOn:
+    - name: cert-manager
   sourceRef:
     kind: ExternalArtifact
     name: cloudnativepg
@@ -17,4 +19,8 @@ spec:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
       name: cloudnativepg
+      namespace: cnpg-system
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: plugin-barman-cloud
       namespace: cnpg-system
