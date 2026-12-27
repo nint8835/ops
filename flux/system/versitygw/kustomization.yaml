@@ -11,3 +11,5 @@ resources:
   - root_secret.yaml
   - helm_release.yaml
   - ingress_iam.yaml
+  - identity_policy.yaml
+  - identity_policy_binding.yaml

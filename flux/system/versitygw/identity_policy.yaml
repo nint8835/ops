@@ -1,0 +1,101 @@
+# On a ServiceAccount, set s3.ops.bootleg.technology/role to the VersityGW role name.
+# Optionally limit injection with s3.ops.bootleg.technology/containers: "api,worker".
+# Reserve the versitygw-identity volume and /var/run/secrets/versitygw mount.
+# The role trust policy must restrict the issuer, audience and ServiceAccount subject.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+
+metadata:
+  name: identity.s3.ops.bootleg.technology
+
+spec:
+  failurePolicy: Fail
+  reinvocationPolicy: Never
+  paramKind:
+    apiVersion: v1
+    kind: ServiceAccount
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+        scope: Namespaced
+  matchConditions:
+    - name: annotated-service-account
+      expression: >-
+        params != null &&
+        params.metadata.namespace == request.namespace &&
+        params.metadata.name == object.spec.serviceAccountName &&
+        has(params.metadata.annotations) &&
+        's3.ops.bootleg.technology/role' in params.metadata.annotations &&
+        params.metadata.annotations['s3.ops.bootleg.technology/role'] != ''
+
+  variables:
+    - name: role
+      expression: params.metadata.annotations['s3.ops.bootleg.technology/role']
+    # An absent allowlist includes both application and init containers.
+    - name: selected
+      expression: >-
+        's3.ops.bootleg.technology/containers' in params.metadata.annotations
+          ? params.metadata.annotations['s3.ops.bootleg.technology/containers'].split(',').map(s, s.trim())
+          : []
+    - name: targets
+      expression: |
+        object.spec.containers.transformList(i, c, {
+          'path': dyn('/spec/containers/' + string(i)),
+          'container': c
+        }) + object.spec.?initContainers.orValue([]).transformList(i, c, {
+          'path': dyn('/spec/initContainers/' + string(i)),
+          'container': c
+        })
+    - name: recipients
+      expression: >-
+        variables.targets.filter(t, size(variables.selected) == 0 || t.container.name in variables.selected)
+    # VersityGW IAM expects us-east-1 for signed STS requests. S3 accepts any region.
+    - name: env
+      expression: |
+        [
+          {'name': 'AWS_ROLE_ARN', 'value': 'arn:aws:iam::000000000000:role/' + variables.role},
+          {'name': 'AWS_WEB_IDENTITY_TOKEN_FILE', 'value': '/var/run/secrets/versitygw/token'},
+          {'name': 'AWS_ENDPOINT_URL_STS', 'value': 'https://s3-iam.ops.bootleg.technology'},
+          {'name': 'AWS_ENDPOINT_URL_S3', 'value': 'https://s3.ops.bootleg.technology'},
+          {'name': 'AWS_DEFAULT_REGION', 'value': 'us-east-1'},
+          {'name': 'AWS_REGION', 'value': 'us-east-1'}
+        ]
+
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        # Append to existing arrays without rebuilding their typed Kubernetes objects.
+        expression: |
+          size(variables.recipients) == 0 ? [] :
+          (has(object.spec.volumes) ? [] : [
+            JSONPatch{op: 'add', path: '/spec/volumes', value: []}
+          ]) + [
+            JSONPatch{
+              op: 'add', path: '/spec/volumes/-',
+              value: {
+                'name': dyn('versitygw-identity'),
+                'projected': dyn({'sources': [{'serviceAccountToken': {
+                  'audience': dyn('versitygw'),
+                  'expirationSeconds': dyn(3600),
+                  'path': dyn('token')
+                }}]})
+              }
+            }
+          ] + variables.recipients.filter(t, !has(t.container.volumeMounts)).map(t,
+            JSONPatch{op: 'add', path: t.path + '/volumeMounts', value: []}
+          ) + variables.recipients.map(t, JSONPatch{
+            op: 'add', path: t.path + '/volumeMounts/-',
+            value: {
+              'name': dyn('versitygw-identity'),
+              'mountPath': dyn('/var/run/secrets/versitygw'),
+              'readOnly': dyn(true)
+            }
+          }) + variables.recipients.filter(t, !has(t.container.env)).map(t,
+            JSONPatch{op: 'add', path: t.path + '/env', value: []}
+          ) + variables.recipients.map(t,
+            variables.env.filter(e, !t.container.?env.orValue([]).exists(old, old.name == e.name))
+              .map(e, JSONPatch{op: 'add', path: t.path + '/env/-', value: e})
+          ).flatten()

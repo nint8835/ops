@@ -1,0 +1,12 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+
+metadata:
+  name: identity.s3.ops.bootleg.technology
+
+spec:
+  policyName: identity.s3.ops.bootleg.technology
+  paramRef:
+    # Omitting namespace limits the candidate ServiceAccounts to the pod's namespace.
+    selector: {}
+    parameterNotFoundAction: Allow
