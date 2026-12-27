@@ -11,3 +11,4 @@ resources:
   - prometheus_operator_crds.yaml
   - victoria_metrics_k8s_stack.yaml
   - cnpg.yaml
+  - prometheus_annotations.yaml

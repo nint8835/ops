@@ -1,0 +1,72 @@
+# https://docs.victoriametrics.com/operator/integrations/prometheus/#auto-discovery-for-prometheusio-annotations
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMPodScrape
+metadata:
+  name: annotations-discovery
+spec:
+  namespaceSelector:
+    any: true
+  selector: {}
+  jobLabel: app.kubernetes.io/name
+  podMetricsEndpoints:
+    - relabelConfigs:
+        - action: keep
+          source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+          regex: "true"
+        - action: drop
+          source_labels: [__meta_kubernetes_pod_container_init]
+          regex: "true"
+        - action: keep
+          source_labels: [__meta_kubernetes_pod_container_port_protocol]
+          regex: TCP
+        - action: keep_if_equal
+          source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_port, __meta_kubernetes_pod_container_port_number]
+        - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+          regex: "(.+)"
+          target_label: __metrics_path__
+        - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scheme]
+          regex: "(https?)"
+          target_label: __scheme__
+        - source_labels: [__meta_kubernetes_pod_node_name]
+          target_label: node
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMServiceScrape
+metadata:
+  name: annotations-discovery
+spec:
+  namespaceSelector:
+    any: true
+  selector: {}
+  jobLabel: app.kubernetes.io/name
+  endpoints:
+    - relabelConfigs:
+        - action: keep
+          source_labels: [__meta_kubernetes_service_annotation_prometheus_io_scrape]
+          regex: "true"
+        # The stack already scrapes CoreDNS through a different Service.
+        - action: drop
+          source_labels: [__meta_kubernetes_namespace, __meta_kubernetes_service_name]
+          regex: "kube-system;kube-dns"
+        - action: drop
+          source_labels: [__meta_kubernetes_pod_container_init]
+          regex: "true"
+        - action: keep
+          source_labels: [__meta_kubernetes_pod_container_port_protocol]
+          regex: TCP
+        - action: keep_if_equal
+          source_labels: [__meta_kubernetes_service_annotation_prometheus_io_port, __meta_kubernetes_pod_container_port_number]
+        # Prefer the pod scrape when both advertise the same port.
+        - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape, __meta_kubernetes_pod_annotation_prometheus_io_port]
+          regex: "true;(.+)"
+          target_label: __tmp_pod_port
+        - action: drop_if_equal
+          source_labels: [__tmp_pod_port, __meta_kubernetes_pod_container_port_number]
+        - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_path]
+          regex: "(.+)"
+          target_label: __metrics_path__
+        - source_labels: [__meta_kubernetes_service_annotation_prometheus_io_scheme]
+          regex: "(https?)"
+          target_label: __scheme__
+        - source_labels: [__meta_kubernetes_pod_node_name]
+          target_label: node
