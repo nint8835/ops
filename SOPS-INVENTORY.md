@@ -74,26 +74,6 @@
 - `COOKIE_SECRET`
 - `TOKEN`
 
-## `flux/apps/shopkeeper-cts/secrets.env`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `CLIENT_SECRET`
-- `SESSION_SECRET`
-- `TOKEN`
-
-## `flux/apps/shopkeeper/secrets.env`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `CLIENT_SECRET`
-- `SESSION_SECRET`
-- `TOKEN`
-
 ## `flux/apps/skyline/secrets.env`
 
 **Status** Current
