@@ -24,7 +24,6 @@ locals {
     "scribe.bootleg.technology",
     "shopkeeper.bootleg.technology",
     "skyline.bootleg.technology",
-    "traefik.ops.bootleg.technology",
   ]
 
   ingress_entries = {
@@ -131,6 +130,7 @@ resource "cloudflare_dns_record" "ingress_internal" {
     "paperless.internal.bootleg.technology",
     "s3-console.internal.bootleg.technology",
     "tesserae.internal.bootleg.technology",
+    "traefik.internal.bootleg.technology",
   ])
 
   zone_id = local.zone_ids["bootleg.technology"]

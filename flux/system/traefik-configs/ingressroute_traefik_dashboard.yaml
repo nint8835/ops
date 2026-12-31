@@ -5,9 +5,11 @@ metadata:
   name: traefik-dashboard
 
 spec:
+  entryPoints:
+    - traefik
   routes:
     - kind: Rule
-      match: Host(`traefik.ops.bootleg.technology`)
+      match: Host(`traefik.internal.bootleg.technology`)
       middlewares:
         - name: traefik-dashboard-auth
           namespace: traefik

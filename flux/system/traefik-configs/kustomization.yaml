@@ -8,3 +8,5 @@ resources:
   - ingressroute_traefik_dashboard.yaml
   - middleware_https_redirect.yaml
   - middleware_traefik_dashboard_auth.yaml
+  - ingress_traefik_dashboard.yaml
+  - service_traefik_dashboard.yaml

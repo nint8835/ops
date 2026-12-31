@@ -154,11 +154,3 @@
 **Encrypted fields**
 
 - `stringData.api-token`
-
-## `flux/system/traefik-configs/dashboard_auth.yaml`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `stringData.users`
