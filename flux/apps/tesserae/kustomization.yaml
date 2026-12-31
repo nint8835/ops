@@ -16,4 +16,4 @@ secretGenerator:
 
 images:
   - name: ghcr.io/dmellok/tesserae
-    newTag: 0.584.0@sha256:2dee5d30713ac8cd8f68e1e9f5a09cc63c8a2c8b29e6d1354453e0217707d184
+    newTag: 0.586.0@sha256:d5790905e7c5d6709b7d2bd3306354a3d15e175f9a7582ed216c5bb5119a9a26
