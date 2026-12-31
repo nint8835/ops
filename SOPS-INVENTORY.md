@@ -9,15 +9,6 @@
 - `JWT_SECRET`
 - `SETUP_BOOTSTRAP_TOKEN`
 
-## `flux/apps/borik/secrets.env`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `OPENAI_API_KEY`
-- `TOKEN`
-
 ## `flux/apps/calibre/secrets.yaml`
 
 **Status** Former
