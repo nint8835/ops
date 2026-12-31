@@ -31,14 +31,6 @@
 - `GITHUB_CLIENT_SECRET`
 - `HANDY_MASTER_SECRET`
 
-## `flux/apps/paperless-ngx/secrets.env`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `SECRET_KEY`
-
 ## `flux/apps/romm/secrets.env`
 
 **Status** Current
