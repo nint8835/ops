@@ -9,18 +9,6 @@
 - `JWT_SECRET`
 - `SETUP_BOOTSTRAP_TOKEN`
 
-## `flux/apps/calibre/secrets.yaml`
-
-**Status** Former
-
-**Last available commit** `9889f3b88db88c0b5a1c8c4eccaf131efaba76e6`
-
-**First encrypted commit** `0dfdea24f`
-
-**Encrypted fields**
-
-- `stringData.HARDCOVER_TOKEN`
-
 ## `flux/apps/cloudflare-ddns/secrets.env`
 
 **Status** Current
@@ -72,18 +60,6 @@
 - `GITHUB_CLIENT_ID`
 - `GITHUB_CLIENT_SECRET`
 - `HANDY_MASTER_SECRET`
-
-## `flux/apps/hopper/secrets.env`
-
-**Status** Former
-
-**Last available commit** `361a95a5d77ffe036ed6a2113e3471087593d200`
-
-**First encrypted commit** `131d2a39c`
-
-**Encrypted fields**
-
-- `DISCORD_TOKEN`
 
 ## `flux/apps/instatus-cluster-monitor/secret.encrypted`
 
@@ -188,18 +164,6 @@
 - `GITHUB_MACHINE_USER_PAT`
 - `SESSION_SECRET`
 
-## `flux/apps/stocky/secret.yaml`
-
-**Status** Former
-
-**Last available commit** `7fafd3abee6bd465511b888ac791bb45cc3db5f2`
-
-**First encrypted commit** `5e98b6b74`
-
-**Encrypted fields**
-
-- `stringData.DISCORD_TOKEN`
-
 ## `flux/system/cert-manager-configs/token.yaml`
 
 **Status** Current
@@ -253,15 +217,3 @@
 **Encrypted fields**
 
 - `data.address`
-
-## `infrastructure/secrets/grackdbot-token.yaml`
-
-**Status** Former
-
-**Last available commit** `c15d37e9279a94ae57d531727d430fc0632b6d8f`
-
-**First encrypted commit** `39f966667`
-
-**Encrypted fields**
-
-- `data.token`
