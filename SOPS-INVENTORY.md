@@ -9,20 +9,6 @@
 - `JWT_SECRET`
 - `SETUP_BOOTSTRAP_TOKEN`
 
-## `flux/apps/elf/secrets.yaml`
-
-**Status** Former
-
-**Last available commit** `a7b9c4072b365edeeaab48c7837fbf59aef92006`
-
-**First encrypted commit** `0b8d708dd`
-
-**Encrypted fields**
-
-- `stringData.ADVENT_OF_CODE_SESSION`
-- `stringData.DISCORD_APP_ID`
-- `stringData.DISCORD_TOKEN`
-
 ## `flux/apps/grackdb/secrets.env`
 
 **Status** Current
@@ -44,26 +30,6 @@
 - `GITHUB_CLIENT_ID`
 - `GITHUB_CLIENT_SECRET`
 - `HANDY_MASTER_SECRET`
-
-## `flux/apps/instatus-cluster-monitor/secret.encrypted`
-
-**Status** Former
-
-**Last available commit** `72272b1ea3ffa17589536e5c37886c4b5787530d`
-
-**First encrypted commit** `5fc053236`
-
-**Whole-file payload** Payload used as Secret key `secret`
-
-## `flux/apps/miniflux/admin-creds.env`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `ADMIN_PASSWORD`
-- `ADMIN_USERNAME`
-- `CREATE_ADMIN`
 
 ## `flux/apps/paperless-ngx/secrets.env`
 

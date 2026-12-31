@@ -34,11 +34,6 @@ spec:
             - name: FORCE_REFRESH_INTERVAL
               value: "1"
 
-          # Uncomment the below lines to create the initial user
-          # envFrom:
-          #   - secretRef:
-          #       name: admin-user
-
           ports:
             - name: http
               containerPort: 8080
