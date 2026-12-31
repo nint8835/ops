@@ -21,16 +21,6 @@
 - `GITHUB_CLIENT_SECRET`
 - `JWT_SIGNING_SECRET`
 
-## `flux/apps/happier/secrets.env`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `GITHUB_CLIENT_ID`
-- `GITHUB_CLIENT_SECRET`
-- `HANDY_MASTER_SECRET`
-
 ## `flux/apps/romm/secrets.env`
 
 **Status** Current
