@@ -9,14 +9,6 @@
 - `JWT_SECRET`
 - `SETUP_BOOTSTRAP_TOKEN`
 
-## `flux/apps/cloudflare-ddns/secrets.env`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `CLOUDFLARE_API_TOKEN`
-
 ## `flux/apps/elf/secrets.yaml`
 
 **Status** Former
@@ -146,11 +138,3 @@
 - `GITHUB_CLIENT_SECRET`
 - `GITHUB_MACHINE_USER_PAT`
 - `SESSION_SECRET`
-
-## `flux/system/cert-manager-configs/token.yaml`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `stringData.api-token`
