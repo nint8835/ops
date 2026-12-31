@@ -39,16 +39,6 @@
 
 - `SECRET_KEY`
 
-## `flux/apps/pollster/secrets.env`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `CLIENT_ID`
-- `CLIENT_SECRET`
-- `SESSION_SECRET`
-
 ## `flux/apps/romm/secrets.env`
 
 **Status** Current
