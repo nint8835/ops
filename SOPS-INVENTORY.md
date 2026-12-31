@@ -43,14 +43,6 @@
 - `GITHUB_CLIENT_SECRET`
 - `JWT_SIGNING_SECRET`
 
-## `flux/apps/gramfel/secrets.env`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `WEBHOOK_URL_GENERAL`
-
 ## `flux/apps/happier/secrets.env`
 
 **Status** Current
@@ -88,15 +80,6 @@
 **Encrypted fields**
 
 - `SECRET_KEY`
-
-## `flux/apps/planespotter/secrets.env`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `DISCORD_WEBHOOK_THREAD_ID`
-- `DISCORD_WEBHOOK_URL`
 
 ## `flux/apps/pollster/secrets.env`
 
@@ -172,24 +155,6 @@
 
 - `stringData.api-token`
 
-## `flux/system/notifications/webhook.encrypted`
-
-**Status** Former
-
-**Last available commit** `3d84d1a94a240a01943a9cd51fb151130c4f8af9`
-
-**First encrypted commit** `3e98a0ad6`
-
-**Whole-file payload** Webhook address
-
-## `flux/system/notifications/webhook.yaml`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `stringData.address`
-
 ## `flux/system/traefik-configs/dashboard_auth.yaml`
 
 **Status** Current
@@ -197,23 +162,3 @@
 **Encrypted fields**
 
 - `stringData.users`
-
-## `flux/system/webhook/secret.yaml`
-
-**Status** Current
-
-**Encrypted fields**
-
-- `stringData.token`
-
-## `infrastructure/secrets/alerts-discord-webhook.yaml`
-
-**Status** Former
-
-**Last available commit** `c15d37e9279a94ae57d531727d430fc0632b6d8f`
-
-**First encrypted commit** `ab2e04591`
-
-**Encrypted fields**
-
-- `data.address`
