@@ -43,7 +43,7 @@ services:
       - "seccomp=unconfined"
   
   litellm-db:
-    image: postgres:18.7
+    image: postgres:19.0
     restart: unless-stopped
     volumes:
       - litellm-db-data:/var/lib/postgresql
