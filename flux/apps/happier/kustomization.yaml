@@ -22,4 +22,4 @@ secretGenerator:
 
 images:
   - name: ghcr.io/happier-dev/relay-server
-    newTag: stable@sha256:d4c943e4148fdfc72ac73df182a33cb6e08955462aadcae88cacc7255d7a01e9
+    newTag: stable@sha256:32a1a97f2958109d3083625442c9c8d08317117ad51d2ab958439aac75c89583
